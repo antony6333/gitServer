@@ -1,0 +1,30 @@
+services:
+  git-server:
+    build: .
+    container_name: git-server
+    hostname: git-server
+    ports:
+      - "2222:22"
+    volumes:
+      - git-repos:/git
+      - git-users:/home
+      - git-ssh-host-keys:/etc/ssh
+    environment:
+      - TZ=Asia/Taipei
+      - LANG=en_US.UTF-8
+      - LC_ALL=en_US.UTF-8
+    restart: unless-stopped
+    networks:
+      - git-network
+
+volumes:
+  git-repos:
+    driver: local
+  git-users:
+    driver: local
+  git-ssh-host-keys:
+    driver: local
+
+networks:
+  git-network:
+    driver: bridge
